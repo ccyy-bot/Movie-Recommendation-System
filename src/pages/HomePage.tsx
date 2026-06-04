@@ -5,7 +5,7 @@ import { useTMDBStore } from '@/contexts/TMDBProvider'
 import { Loader2 } from 'lucide-react'
 
 export default function HomePage() {
-  const { recommendations, featuredRecommendations, isLoading } = useTMDBStore()
+  const { popularMovies, recommendations, featuredRecommendations, isLoading, isLoadingMore, loadMore } = useTMDBStore()
 
   if (isLoading) {
     return (
@@ -18,11 +18,33 @@ export default function HomePage() {
     )
   }
 
+  const movieRecs = popularMovies.map((movie, i) => ({
+    movie,
+    reason: recommendations[i]?.reason || `${movie.genres[0] || '热门'} · 评分 ${movie.rating}`,
+    reasonType: recommendations[i]?.reasonType || 'trending' as const,
+    score: movie.rating / 10,
+  }))
+
   return (
     <div className="min-h-screen">
       <HeroSection />
-      <FeaturedBanner items={featuredRecommendations} />
-      <MovieGrid recommendations={recommendations} />
+      <FeaturedBanner items={featuredRecommendations.slice(0, 4)} />
+      <MovieGrid recommendations={movieRecs} />
+      <div className="text-center pb-12">
+        {isLoadingMore ? (
+          <div className="flex items-center justify-center gap-2 text-text-secondary">
+            <Loader2 className="w-5 h-5 animate-spin" />
+            <span className="text-sm">加载更多电影...</span>
+          </div>
+        ) : (
+          <button
+            onClick={loadMore}
+            className="px-8 py-3 rounded-xl border border-electric-purple/30 text-electric-purple hover:bg-electric-purple/10 transition-all text-sm font-medium"
+          >
+            加载更多电影
+          </button>
+        )}
+      </div>
     </div>
   )
 }

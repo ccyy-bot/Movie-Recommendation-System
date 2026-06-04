@@ -182,4 +182,72 @@ export function getImageUrl(path: string | null, size: 'w500' | 'original' = 'w5
   return `https://image.tmdb.org/t/p/${size}${path}`
 }
 
+/* 搜索 */
+
+export async function fetchSearchMovies(query: string, page = 1): Promise<{ movies: Movie[]; totalPages: number; totalResults: number }> {
+  const data = await fetchTMDB<TMDBPage<TMDBMovie>>('/search/movie', { query, page: String(page) })
+  return {
+    movies: data.results.map(mapMovieToApp),
+    totalPages: data.total_pages,
+    totalResults: data.total_results,
+  }
+}
+
+/* 数据大屏 */
+
+export async function fetchGenreList(): Promise<{ id: number; name: string }[]> {
+  const data = await fetchTMDB<{ genres: { id: number; name: string }[] }>('/genre/movie/list')
+  return data.genres
+}
+
+export async function fetchMoviesByYear(year: number): Promise<{ count: number; avgRating: number; movies: Movie[] }> {
+  const data = await fetchTMDB<TMDBPage<TMDBMovie>>('/discover/movie', {
+    'primary_release_year': String(year),
+    'sort_by': 'popularity.desc',
+    'vote_count.gte': '10',
+    'page': '1',
+  })
+  const totalCount = data.total_results
+  const movies = data.results.map(mapMovieToApp)
+  const avgRating = movies.length > 0
+    ? Math.round((movies.reduce((s, m) => s + m.rating, 0) / movies.length) * 10) / 10
+    : 0
+  return { count: totalCount, avgRating, movies }
+}
+
+interface YearlyData { year: number; count: number; avgRating: number }
+
+export async function fetchYearlyTrends(startYear = 2014, endYear = 2025): Promise<YearlyData[]> {
+  const results: YearlyData[] = []
+  for (let year = startYear; year <= endYear; year++) {
+    try {
+      const data = await fetchMoviesByYear(year)
+      results.push({ year, count: data.count, avgRating: data.avgRating })
+    } catch {
+      results.push({ year, count: 0, avgRating: 0 })
+    }
+  }
+  return results
+}
+
+export async function fetchGenreDistribution(): Promise<{ name: string; value: number }[]> {
+  const genreList = await fetchGenreList()
+  const results: { name: string; value: number }[] = []
+  for (const genre of genreList.slice(0, 10)) {
+    try {
+      const data = await fetchTMDB<TMDBPage<TMDBMovie>>('/discover/movie', {
+        'with_genres': String(genre.id),
+        'sort_by': 'popularity.desc',
+        'vote_count.gte': '50',
+        'page': '1',
+      })
+      results.push({ name: genre.name, value: data.total_results })
+    } catch {
+      results.push({ name: genre.name, value: 0 })
+    }
+  }
+  results.sort((a, b) => b.value - a.value)
+  return results
+}
+
 export { hasApiKey }

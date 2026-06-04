@@ -5,6 +5,8 @@ import ProbePage from '@/pages/ProbePage'
 import DashboardPage from '@/pages/DashboardPage'
 import CommunityPage from '@/pages/CommunityPage'
 import SoundtrackPage from '@/pages/SoundtrackPage'
+import LoginPage from '@/pages/LoginPage'
+import SearchPage from '@/pages/SearchPage'
 
 export default function App() {
   return (
@@ -16,7 +18,9 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/community" element={<CommunityPage />} />
           <Route path="/soundtrack" element={<SoundtrackPage />} />
+          <Route path="/search" element={<SearchPage />} />
         </Route>
+        <Route path="/login" element={<LoginPage />} />
       </Routes>
     </BrowserRouter>
   )
