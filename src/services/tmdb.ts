@@ -166,14 +166,21 @@ export async function fetchFullRecommendations(): Promise<Recommendation[]> {
 }
 
 export async function fetchProbeCards(): Promise<{ movie: Movie; category: 'exploit' | 'explore' }[]> {
-  const popular = await fetchPopularMovies(1)
+  const randomPage1 = Math.floor(Math.random() * 10) + 1
+  const randomPage2 = Math.floor(Math.random() * 10) + 1
+  const randomPage3 = Math.floor(Math.random() * 5) + 1
+  const popular = await fetchPopularMovies(randomPage1)
+  const popular2 = await fetchPopularMovies(randomPage2)
   const discover = await fetchDiscoverMovies()
-  const allMovies = [...popular, ...discover].filter(
+  const randomDiscover = discover.sort(() => Math.random() - 0.5)
+  const allMovies = [...popular, ...popular2, ...randomDiscover].filter(
     (m, i, arr) => arr.findIndex(x => x.id === m.id) === i
-  ).slice(0, 20)
-  return allMovies.map((movie, i) => ({
+  )
+  const shuffled = allMovies.sort(() => Math.random() - 0.5).slice(0, 20)
+  const exploitCount = 14 + Math.floor(Math.random() * 4)
+  return shuffled.map((movie, i) => ({
     movie,
-    category: i < 14 ? 'exploit' : 'explore',
+    category: i < exploitCount ? 'exploit' : 'explore',
   }))
 }
 

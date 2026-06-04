@@ -29,6 +29,7 @@ export interface Soundtrack {
   scene: string
   duration: string
   coverUrl: string
+  previewUrl?: string
 }
 
 export interface ScenePlaylist {

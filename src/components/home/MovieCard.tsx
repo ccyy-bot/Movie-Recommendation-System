@@ -76,7 +76,7 @@ export default function MovieCard({ movie, recommendation, index }: MovieCardPro
             <span>{movie.year}</span>
             <div className="flex items-center gap-1">
               <Clock className="w-3 h-3" />
-              <span>{movie.duration}分钟</span>
+              <span>{movie.duration > 0 ? `${movie.duration}分钟` : ''}</span>
             </div>
           </div>
           <div className="flex flex-wrap gap-1">
@@ -86,6 +86,14 @@ export default function MovieCard({ movie, recommendation, index }: MovieCardPro
               </span>
             ))}
           </div>
+          <p className="text-xs text-text-secondary/60 truncate pt-0.5">
+            {movie.director && movie.director !== '未知' ? `🎬 ${movie.director}` : ''}
+          </p>
+          {movie.cast.length > 0 && (
+            <p className="text-xs text-text-secondary/50 truncate">
+              {movie.cast.slice(0, 2).join('、')}
+            </p>
+          )}
         </div>
       </motion.div>
       {showDetail && <MovieDetailModal movie={movie} onClose={() => setShowDetail(false)} />}

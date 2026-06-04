@@ -13,7 +13,9 @@ export default function GenreBubble() {
   ]
 
   const data = isReal ? genreDistribution : fallback
-  const maxVal = Math.max(...data.map(d => d.value))
+  const total = data.reduce((s, d) => s + d.value, 0)
+
+  const colors = ['#6C5CE7', '#00D2FF', '#FF6B6B', '#FFD93D', '#6BCB77', '#4D96FF', '#E85D75', '#845EC2', '#F39C12', '#1ABC9C']
 
   const option = {
     backgroundColor: 'transparent',
@@ -21,35 +23,55 @@ export default function GenreBubble() {
       trigger: 'item',
       backgroundColor: 'rgba(20,24,50,0.95)',
       borderColor: 'rgba(108,92,231,0.3)',
-      textStyle: { color: '#E8E8F0', fontSize: 12 },
-      formatter: (p: { name: string; value: number[] }) =>
-        `<b>${p.name}</b><br/>电影数: ${p.value[2]?.toLocaleString() || 0} 部`,
+      textStyle: { color: '#E8E8F0', fontSize: 13 },
+      formatter: (p: { name: string; value: number; percent: number }) =>
+        `<b>${p.name}</b><br/>电影数量：${p.value.toLocaleString()} 部<br/>占比：${p.percent}%`,
     },
-    grid: { top: 10, right: 10, bottom: 10, left: 10 },
-    series: [{
-      type: 'treemap',
-      data: data.map(d => ({
-        name: d.name,
-        value: d.value,
-      })),
-      label: {
-        show: true,
-        formatter: '{b}\n{c}',
-
-        color: '#E8E8F0',
-        fontSize: 11,
+    legend: {
+      orient: 'vertical',
+      right: 10,
+      top: 'center',
+      textStyle: { color: '#8892B0', fontSize: 11 },
+      itemWidth: 10,
+      itemHeight: 10,
+      itemGap: 8,
+    },
+    series: [
+      {
+        name: '电影类型分布',
+        type: 'pie',
+        radius: ['45%', '75%'],
+        center: ['40%', '50%'],
+        avoidLabelOverlap: false,
+        padAngle: 2,
+        itemStyle: { borderRadius: 4, borderColor: '#0A0E27', borderWidth: 2 },
+        label: {
+          show: true,
+          position: 'inside',
+          formatter: '{d}%',
+          color: '#FFFFFF',
+          fontSize: 12,
+          fontWeight: 'bold',
+        },
+        emphasis: {
+          label: { show: true, fontSize: 16, fontWeight: 'bold' },
+          scaleSize: 10,
+        },
+        data: data.map((d, i) => ({
+          value: d.value,
+          name: d.name,
+          itemStyle: { color: colors[i % colors.length] },
+        })),
       },
-      itemStyle: { borderColor: '#0A0E27', borderWidth: 2 },
-      levels: [{
-        colorMapping: 'value',
-        color: ['#2a1a5e', '#4a2a8e', '#6C5CE7', '#00D2FF', '#4D96FF'],
-        itemStyle: { borderColor: '#0A0E27', borderWidth: 2, gapWidth: 2 },
-      }],
-      emphasis: {
-        label: { fontSize: 14, fontWeight: 'bold' },
-      },
-    }],
+    ],
   }
 
-  return <ReactECharts option={option} style={{ height: 300 }} />
+  return (
+    <div>
+      <ReactECharts option={option} style={{ height: 320 }} />
+      <div className="text-center text-xs text-text-secondary mt-1">
+        共 {total.toLocaleString()} 部电影，覆盖 {data.length} 个类型
+      </div>
+    </div>
+  )
 }

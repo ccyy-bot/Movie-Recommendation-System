@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 import { useTypewriter } from '@/hooks/useTypewriter'
 import { motion } from 'framer-motion'
@@ -10,11 +11,29 @@ const taglines = [
   '不只是推荐，更是一场电影之旅',
 ]
 
+const TMDB_GENRE_IDS: Record<string, number> = {
+  '动作': 28,
+  '科幻': 878,
+  '悬疑': 9648,
+  '爱情': 10749,
+}
+
 const quickGenres = ['动作', '科幻', '悬疑', '爱情', '随便推荐']
 
 export default function HeroSection() {
   const displayText = useTypewriter(taglines, 60, 40, 2500)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const navigate = useNavigate()
+
+  const handleGenreClick = (genre: string) => {
+    if (genre === '随便推荐') {
+      const keys = Object.keys(TMDB_GENRE_IDS)
+      const random = keys[Math.floor(Math.random() * keys.length)]
+      navigate(`/genre?name=${encodeURIComponent(random)}&id=${TMDB_GENRE_IDS[random]}`)
+    } else {
+      navigate(`/genre?name=${encodeURIComponent(genre)}&id=${TMDB_GENRE_IDS[genre]}`)
+    }
+  }
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -89,10 +108,11 @@ export default function HeroSection() {
           {quickGenres.map((genre, i) => (
             <motion.button
               key={genre}
+              onClick={() => handleGenreClick(genre)}
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4 + i * 0.1 }}
-              className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-300 ${
+              className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-300 cursor-pointer ${
                 genre === '随便推荐'
                   ? 'bg-gradient-to-r from-electric-purple to-neon-cyan border-transparent text-white hover:shadow-lg hover:shadow-electric-purple/25'
                   : 'border-electric-purple/30 text-electric-purple hover:bg-electric-purple/10 hover:border-electric-purple/60'

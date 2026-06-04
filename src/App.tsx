@@ -7,6 +7,7 @@ import CommunityPage from '@/pages/CommunityPage'
 import SoundtrackPage from '@/pages/SoundtrackPage'
 import LoginPage from '@/pages/LoginPage'
 import SearchPage from '@/pages/SearchPage'
+import GenrePage from '@/pages/GenrePage'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/community" element={<CommunityPage />} />
           <Route path="/soundtrack" element={<SoundtrackPage />} />
           <Route path="/search" element={<SearchPage />} />
+          <Route path="/genre" element={<GenrePage />} />
         </Route>
         <Route path="/login" element={<LoginPage />} />
       </Routes>
