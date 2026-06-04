@@ -1,17 +1,23 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuthStore } from '@/contexts/AuthProvider'
 import { Film, Mail, Lock, User, AlertCircle } from 'lucide-react'
 
 export default function LoginPage() {
   const navigate = useNavigate()
-  const { login, register } = useAuthStore()
+  const { login, register, isLoggedIn } = useAuthStore()
 
   const [isRegister, setIsRegister] = useState(false)
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      navigate('/probe', { replace: true })
+    }
+  }, [isLoggedIn, navigate])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -35,8 +41,6 @@ export default function LoginPage() {
         return
       }
     }
-
-    navigate('/')
   }
 
   return (
@@ -60,7 +64,7 @@ export default function LoginPage() {
             {isRegister ? '创建账号' : '欢迎回来'}
           </h2>
           <p className="text-text-secondary text-sm text-center mb-6">
-            {isRegister ? '注册影荐元账号，开启电影之旅' : '登录你的影荐元账号'}
+            {isRegister ? '注册后将进入电影探针，发现你的电影品味' : '登录后将自动跳转至个性化推荐'}
           </p>
 
           {error && (
@@ -119,7 +123,7 @@ export default function LoginPage() {
               type="submit"
               className="w-full py-2.5 rounded-xl bg-gradient-to-r from-electric-purple to-neon-cyan text-white font-medium hover:shadow-lg hover:shadow-electric-purple/25 transition-all"
             >
-              {isRegister ? '注册' : '登录'}
+              {isRegister ? '注册并开始偏好测试' : '登录'}
             </button>
           </form>
 

@@ -94,15 +94,23 @@ export default function GenrePage() {
         <a href="/" className="flex-shrink-0 px-4 py-2 rounded-full text-xs border border-white/10 text-text-secondary hover:text-text-primary hover:border-white/20 transition-colors">
           ← 返回首页
         </a>
-        {allGenres.filter(g => g.name !== genreName).map((g) => (
-          <a
-            key={g.name}
-            href={`/genre?name=${g.name}&id=${g.id}`}
-            className="flex-shrink-0 px-4 py-2 rounded-full text-xs border border-electric-purple/20 text-electric-purple hover:bg-electric-purple/10 hover:border-electric-purple/40 transition-all"
-          >
-            {g.name}
-          </a>
-        ))}
+        {allGenres.map((g) => {
+          const isCurrent = g.name === genreName
+          return (
+            <a
+              key={g.name}
+              href={isCurrent ? undefined : `/genre?name=${g.name}&id=${g.id}`}
+              onClick={isCurrent ? (e) => e.preventDefault() : undefined}
+              className={`flex-shrink-0 px-4 py-2 rounded-full text-xs border transition-all ${
+                isCurrent
+                  ? 'bg-electric-purple border-electric-purple text-white font-bold cursor-default'
+                  : 'border-electric-purple/20 text-electric-purple hover:bg-electric-purple/10 hover:border-electric-purple/40'
+              }`}
+            >
+              {g.name}
+            </a>
+          )
+        })}
       </div>
 
       {loading ? (

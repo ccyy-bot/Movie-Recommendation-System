@@ -2,7 +2,7 @@ import type { Soundtrack, ScenePlaylist } from '@/types'
 
 const ITUNES_BASE = 'https://itunes.apple.com/search'
 
-async function searchItunes(term: string, limit = 10): Promise<Soundtrack[]> {
+async function searchItunes(term: string, limit = 12): Promise<Soundtrack[]> {
   try {
     const url = new URL(ITUNES_BASE)
     url.searchParams.set('term', term)
@@ -13,7 +13,7 @@ async function searchItunes(term: string, limit = 10): Promise<Soundtrack[]> {
     if (!res.ok) return []
     const data = await res.json()
     return (data.results || []).map((track: {
-      trackId: number; trackName: string; artistName: string;
+      trackId: number; trackName: string; artistName: string; collectionName?: string;
       previewUrl?: string; artworkUrl100?: string; trackTimeMillis?: number
     }) => ({
       id: `itunes_${track.trackId}`,
@@ -21,6 +21,7 @@ async function searchItunes(term: string, limit = 10): Promise<Soundtrack[]> {
       artist: track.artistName || '未知艺术家',
       movieId: '',
       scene: term,
+      source: track.collectionName || '',
       duration: track.trackTimeMillis ? `${Math.floor(track.trackTimeMillis / 60000)}:${String(Math.floor((track.trackTimeMillis % 60000) / 1000)).padStart(2, '0')}` : '3:30',
       coverUrl: track.artworkUrl100 || '',
       previewUrl: track.previewUrl || '',
@@ -31,51 +32,70 @@ async function searchItunes(term: string, limit = 10): Promise<Soundtrack[]> {
 }
 
 const movieSoundtrackQueries = [
-  { id: 'sci-fi', label: '科幻史诗', query: 'Interstellar Hans Zimmer soundtrack', accentColor: '#00D2FF' },
-  { id: 'epic', label: '史诗经典', query: 'Gladiator Hans Zimmer soundtrack epic', accentColor: '#6C5CE7' },
-  { id: 'emotional', label: '温情治愈', query: 'Forrest Gump film score emotional', accentColor: '#FF6B6B' },
-  { id: 'dark', label: '暗夜氛围', query: 'Dark Knight Joker film score', accentColor: '#8892B0' },
-  { id: 'anime', label: '动画之声', query: 'Spirited Away Joe Hisaishi soundtrack', accentColor: '#6BCB77' },
-  { id: 'classic', label: '影史经典', query: 'The Godfather film score classic', accentColor: '#FFD93D' },
+  { id: 'sci-fi',    label: '科幻史诗',   queries: ['Interstellar Hans Zimmer', 'Inception Hans Zimmer score', 'Blade Runner Vangelis soundtrack'] },
+  { id: 'epic',      label: '史诗经典',   queries: ['Gladiator Hans Zimmer', 'The Godfather score', 'Lord of the Rings Howard Shore'] },
+  { id: 'emotional', label: '温情治愈',   queries: ['Forrest Gump Alan Silvestri', 'Amelie Yann Tiersen', 'La La Land Justin Hurwitz'] },
+  { id: 'dark',      label: '暗夜氛围',   queries: ['Dark Knight Hans Zimmer', 'Joker Hildur Gudnadottir', 'Requiem for a Dream Clint Mansell'] },
+  { id: 'anime',     label: '动画之声',   queries: ['Spirited Away Joe Hisaishi', 'Howl Moving Castle Hisaishi', 'Princess Mononoke Hisaishi'] },
+  { id: 'action',    label: '动作燃曲',   queries: ['Mission Impossible Lalo Schifrin', 'Mad Max Fury Road Junkie XL', 'John Wick soundtrack'] },
+  { id: 'classic',   label: '影史金曲',   queries: ['Cinema Paradiso Morricone', 'Schindler List John Williams', 'Star Wars John Williams main theme'] },
+  { id: 'romance',   label: '浪漫旋律',   queries: ['Titanic James Horner', 'Notting Hill soundtrack', 'Pride and Prejudice Dario Marianelli'] },
+  { id: 'mystery',   label: '悬疑之声',   queries: ['Sherlock Holmes Hans Zimmer', 'Gone Girl Trent Reznor', 'The Girl with Dragon Tattoo soundtrack'] },
+  { id: 'adventure', label: '冒险旅程',   queries: ['Pirates Caribbean Hans Zimmer', 'Indiana Jones John Williams', 'Jurassic Park John Williams theme'] },
 ]
 
-const fallbackScenePlaylists: ScenePlaylist[] = [
-  {
-    id: 'fallback',
-    scene: 'fallback',
-    label: '电影配乐精选',
-    accentColor: '#6C5CE7',
-    soundtracks: [
-      { id: 'f1', title: 'Time', artist: 'Hans Zimmer', movieId: '1', scene: 'Interstellar', duration: '4:35', coverUrl: '' },
-      { id: 'f2', title: 'Cornfield Chase', artist: 'Hans Zimmer', movieId: '1', scene: 'Interstellar', duration: '2:06', coverUrl: '' },
-      { id: 'f3', title: 'Dream Is Collapsing', artist: 'Hans Zimmer', movieId: '2', scene: 'Inception', duration: '2:28', coverUrl: '' },
-      { id: 'f4', title: 'Playing Love', artist: 'Ennio Morricone', movieId: '3', scene: '1900', duration: '4:30', coverUrl: '' },
-      { id: 'f5', title: 'Feather Theme', artist: 'Alan Silvestri', movieId: '4', scene: 'Forrest Gump', duration: '2:33', coverUrl: '' },
-      { id: 'f6', title: 'The Rain', artist: 'Joe Hisaishi', movieId: '5', scene: 'Spirited Away', duration: '3:52', coverUrl: '' },
-    ],
-  },
+const fallbackSoundtracks: Soundtrack[] = [
+  { id: 'f1',  title: 'Time',                   artist: 'Hans Zimmer',       movieId: '', scene: '星际穿越',     duration: '4:35', coverUrl: '', source: 'Interstellar (Original Motion Picture Soundtrack)' },
+  { id: 'f2',  title: 'Cornfield Chase',         artist: 'Hans Zimmer',       movieId: '', scene: '星际穿越',     duration: '2:06', coverUrl: '', source: 'Interstellar (Original Motion Picture Soundtrack)' },
+  { id: 'f3',  title: 'No Time for Caution',     artist: 'Hans Zimmer',       movieId: '', scene: '星际穿越',     duration: '4:06', coverUrl: '', source: 'Interstellar (Original Motion Picture Soundtrack)' },
+  { id: 'f4',  title: 'Dream Is Collapsing',     artist: 'Hans Zimmer',       movieId: '', scene: '盗梦空间',     duration: '2:28', coverUrl: '', source: 'Inception (Music from the Motion Picture)' },
+  { id: 'f5',  title: 'Playing Love',            artist: 'Ennio Morricone',   movieId: '', scene: '海上钢琴师',   duration: '4:30', coverUrl: '', source: 'The Legend of 1900 (Original Soundtrack)' },
+  { id: 'f6',  title: 'Feather Theme',           artist: 'Alan Silvestri',    movieId: '', scene: '阿甘正传',     duration: '2:33', coverUrl: '', source: 'Forrest Gump (Original Motion Picture Score)' },
+  { id: 'f7',  title: 'Now We Are Free',         artist: 'Hans Zimmer',       movieId: '', scene: '角斗士',       duration: '4:14', coverUrl: '', source: 'Gladiator (Music from the Motion Picture)' },
+  { id: 'f8',  title: 'Comptine',                artist: 'Yann Tiersen',      movieId: '', scene: '天使爱美丽',   duration: '2:22', coverUrl: '', source: 'Amelie (Original Motion Picture Soundtrack)' },
+  { id: 'f9',  title: 'Merry-Go-Round of Life',  artist: 'Joe Hisaishi',      movieId: '', scene: '哈尔的移动城堡', duration: '5:04', coverUrl: '', source: "Howl's Moving Castle (Original Soundtrack)" },
+  { id: 'f10', title: 'My Heart Will Go On',     artist: 'Celine Dion',       movieId: '', scene: '泰坦尼克号',   duration: '4:40', coverUrl: '', source: 'Titanic (Music from the Motion Picture)' },
+  { id: 'f11', title: 'He\'s a Pirate',          artist: 'Klaus Badelt',      movieId: '', scene: '加勒比海盗',   duration: '1:32', coverUrl: '', source: 'Pirates of the Caribbean (Original Soundtrack)' },
+  { id: 'f12', title: 'The Imperial March',      artist: 'John Williams',     movieId: '', scene: '星球大战',     duration: '3:03', coverUrl: '', source: 'Star Wars (Original Motion Picture Soundtrack)' },
 ]
 
 export async function fetchAllScenePlaylists(): Promise<ScenePlaylist[]> {
   try {
     const results = await Promise.all(
       movieSoundtrackQueries.map(async (q) => {
-        const tracks = await searchItunes(q.query, 6)
-        if (tracks.length === 0) return null
+        const multiResults = await Promise.all(
+          q.queries.map(query => searchItunes(query, 6))
+        )
+        const allTracks = multiResults.flat().filter(
+          (t, i, arr) => arr.findIndex(x => x.id === t.id) === i
+        )
+        if (allTracks.length === 0) return null
         return {
           id: q.id,
           scene: q.id,
           label: q.label,
-          accentColor: q.accentColor,
-          soundtracks: tracks,
+          accentColor: ['#00D2FF','#6C5CE7','#FF6B6B','#8892B0','#6BCB77','#FFD93D','#F39C12','#E85D75','#4D96FF','#845EC2'][movieSoundtrackQueries.indexOf(q) % 10],
+          soundtracks: allTracks.slice(0, 12),
         }
       })
     )
     const valid = results.filter(Boolean) as ScenePlaylist[]
-    return valid.length > 0 ? valid : fallbackScenePlaylists
+    if (valid.length > 0) return valid
+
+    return [{
+      id: 'fallback',
+      scene: 'fallback',
+      label: '电影配乐精选',
+      accentColor: '#6C5CE7',
+      soundtracks: fallbackSoundtracks,
+    }]
   } catch {
-    return fallbackScenePlaylists
+    return [{
+      id: 'fallback',
+      scene: 'fallback',
+      label: '电影配乐精选',
+      accentColor: '#6C5CE7',
+      soundtracks: fallbackSoundtracks,
+    }]
   }
 }
-
-export { movieSoundtrackQueries }

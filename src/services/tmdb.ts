@@ -166,22 +166,47 @@ export async function fetchFullRecommendations(): Promise<Recommendation[]> {
 }
 
 export async function fetchProbeCards(): Promise<{ movie: Movie; category: 'exploit' | 'explore' }[]> {
-  const randomPage1 = Math.floor(Math.random() * 10) + 1
-  const randomPage2 = Math.floor(Math.random() * 10) + 1
-  const randomPage3 = Math.floor(Math.random() * 5) + 1
-  const popular = await fetchPopularMovies(randomPage1)
-  const popular2 = await fetchPopularMovies(randomPage2)
+  const topRated1 = await fetchTopRated(1)
+  const topRated2 = await fetchTopRated(2)
+  const topRated3 = await fetchTopRated(3)
+  const popular = await fetchPopularMovies(1)
   const discover = await fetchDiscoverMovies()
-  const randomDiscover = discover.sort(() => Math.random() - 0.5)
-  const allMovies = [...popular, ...popular2, ...randomDiscover].filter(
-    (m, i, arr) => arr.findIndex(x => x.id === m.id) === i
-  )
-  const shuffled = allMovies.sort(() => Math.random() - 0.5).slice(0, 20)
-  const exploitCount = 14 + Math.floor(Math.random() * 4)
-  return shuffled.map((movie, i) => ({
-    movie,
-    category: i < exploitCount ? 'exploit' : 'explore',
-  }))
+
+  const topMovies = [...topRated1, ...topRated2, ...topRated3, ...popular].filter(
+    (m, i, arr) => arr.findIndex(x => x.id === m.id) === i && m.rating >= 8.0
+  ).sort(() => Math.random() - 0.5)
+
+  const usedIds = new Set<string>()
+  const result: { movie: Movie; category: 'exploit' | 'explore' }[] = []
+
+  for (const movie of topMovies) {
+    if (result.length >= 20) break
+    if (usedIds.has(movie.id)) continue
+    usedIds.add(movie.id)
+    result.push({ movie, category: 'exploit' })
+  }
+
+  const discoverHigh = discover.filter(m => !usedIds.has(m.id) && m.rating >= 8.0)
+  for (const movie of discoverHigh.sort(() => Math.random() - 0.5)) {
+    if (result.length >= 20) break
+    if (usedIds.has(movie.id)) continue
+    usedIds.add(movie.id)
+    result.push({ movie, category: 'explore' })
+  }
+
+  const discoverExtra = discover.filter(m => !usedIds.has(m.id)).sort(() => Math.random() - 0.5)
+  for (const movie of discoverExtra) {
+    if (result.length >= 20) break
+    if (usedIds.has(movie.id)) continue
+    usedIds.add(movie.id)
+    result.push({ movie, category: 'explore' })
+  }
+
+  const exploitCount = result.filter(r => r.category === 'exploit').length
+  return result.map((r, i) => ({
+    movie: r.movie,
+    category: (i < exploitCount ? 'exploit' : 'explore') as 'exploit' | 'explore',
+  })).sort(() => Math.random() - 0.5).slice(0, 20)
 }
 
 export function getImageUrl(path: string | null, size: 'w500' | 'original' = 'w500'): string {

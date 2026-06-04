@@ -26,7 +26,7 @@ export default function TrendChart() {
         return `<b>${year}</b><br/>📽 电影数量：${count?.toLocaleString()} 部`
       },
     },
-    grid: { top: 25, right: 20, bottom: 35, left: 50 },
+    grid: { top: 35, right: 20, bottom: 35, left: 50 },
     xAxis: {
       type: 'category',
       data: data.map(d => `${d.year}年`),

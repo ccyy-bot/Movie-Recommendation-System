@@ -1,17 +1,14 @@
 import { create } from 'zustand'
-
-interface User {
-  username: string
-  email: string
-  avatar: string
-}
+import type { User } from '@/types'
 
 interface AuthState {
   user: User | null
   isLoggedIn: boolean
+  justLoggedIn: boolean
   login: (email: string, password: string) => boolean
   register: (username: string, email: string, password: string) => boolean
   logout: () => void
+  clearJustLoggedIn: () => void
 }
 
 const STORAGE_KEY = 'movie_recommender_user'
@@ -36,6 +33,7 @@ export const useAuthStore = create<AuthState>((set, get) => {
 
   return {
     ...saved,
+    justLoggedIn: false,
 
     login: (email: string, password: string) => {
       const stored = localStorage.getItem(`user_${email}`)
@@ -44,7 +42,7 @@ export const useAuthStore = create<AuthState>((set, get) => {
       if (data.password !== password) return false
       const user: User = { username: data.username, email, avatar: email.charAt(0).toUpperCase() }
       saveUser(user)
-      set({ user, isLoggedIn: true })
+      set({ user, isLoggedIn: true, justLoggedIn: true })
       return true
     },
 
@@ -53,13 +51,20 @@ export const useAuthStore = create<AuthState>((set, get) => {
       localStorage.setItem(`user_${email}`, JSON.stringify({ username, email, password }))
       const user: User = { username, email, avatar: email.charAt(0).toUpperCase() }
       saveUser(user)
-      set({ user, isLoggedIn: true })
+      set({ user, isLoggedIn: true, justLoggedIn: true })
       return true
     },
 
     logout: () => {
+      const currentUser = get().user
+      if (currentUser) {
+        localStorage.removeItem(`probe_results_${currentUser.email}`)
+        localStorage.removeItem(`probe_prefs_${currentUser.email}`)
+      }
       localStorage.removeItem(STORAGE_KEY)
-      set({ user: null, isLoggedIn: false })
+      set({ user: null, isLoggedIn: false, justLoggedIn: false })
     },
+
+    clearJustLoggedIn: () => set({ justLoggedIn: false }),
   }
 })

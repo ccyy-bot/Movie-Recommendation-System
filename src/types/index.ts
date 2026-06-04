@@ -27,6 +27,7 @@ export interface Soundtrack {
   artist: string
   movieId: string
   scene: string
+  source?: string
   duration: string
   coverUrl: string
   previewUrl?: string
@@ -65,4 +66,10 @@ export interface ChatMessage {
   content: string
   movies?: Movie[]
   timestamp: string
+}
+
+export interface User {
+  username: string
+  email: string
+  avatar: string
 }
