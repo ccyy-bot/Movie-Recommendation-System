@@ -1,0 +1,23 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Layout from '@/components/layout/Layout'
+import HomePage from '@/pages/HomePage'
+import ProbePage from '@/pages/ProbePage'
+import DashboardPage from '@/pages/DashboardPage'
+import CommunityPage from '@/pages/CommunityPage'
+import SoundtrackPage from '@/pages/SoundtrackPage'
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/probe" element={<ProbePage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/community" element={<CommunityPage />} />
+          <Route path="/soundtrack" element={<SoundtrackPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
+}
