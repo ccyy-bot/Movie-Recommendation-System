@@ -5,7 +5,7 @@ import { Film, Mail, Lock, User, AlertCircle } from 'lucide-react'
 
 export default function LoginPage() {
   const navigate = useNavigate()
-  const { login, register, isLoggedIn } = useAuthStore()
+  const { login, register, isLoggedIn, user } = useAuthStore()
 
   const [isRegister, setIsRegister] = useState(false)
   const [username, setUsername] = useState('')
@@ -15,11 +15,15 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (isLoggedIn) {
-      navigate('/probe', { replace: true })
+      if (user?.role === 'admin') {
+        navigate('/admin', { replace: true })
+      } else {
+        navigate('/probe', { replace: true })
+      }
     }
-  }, [isLoggedIn, navigate])
+  }, [isLoggedIn, navigate, user?.role])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
 
@@ -29,17 +33,26 @@ export default function LoginPage() {
     }
 
     if (isRegister) {
-      const ok = register(username, email, password)
-      if (!ok) {
-        setError('该邮箱已被注册')
+      const result = await register(username, email, password)
+      if (!result.success) {
+        setError(result.error || '注册失败')
         return
       }
+      setTimeout(() => navigate('/probe', { replace: true }), 50)
     } else {
-      const ok = login(email, password)
-      if (!ok) {
-        setError('邮箱或密码错误')
+      const result = await login(email, password)
+      if (!result.success) {
+        setError(result.error || '登录失败')
         return
       }
+      // 延迟跳转，确保 Zustand 状态已提交到 React
+      setTimeout(() => {
+        if (email === 'admin@qq.com') {
+          navigate('/admin', { replace: true })
+        } else {
+          navigate('/probe', { replace: true })
+        }
+      }, 100)
     }
   }
 

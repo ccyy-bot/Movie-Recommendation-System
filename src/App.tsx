@@ -9,6 +9,8 @@ import LoginPage from '@/pages/LoginPage'
 import SearchPage from '@/pages/SearchPage'
 import GenrePage from '@/pages/GenrePage'
 import MoviePage from '@/pages/MoviePage'
+import ProfilePage from '@/pages/ProfilePage'
+import AdminPage from '@/pages/AdminPage'
 
 export default function App() {
   return (
@@ -23,6 +25,8 @@ export default function App() {
           <Route path="/search" element={<SearchPage />} />
           <Route path="/genre" element={<GenrePage />} />
           <Route path="/movie/:id" element={<MoviePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/admin" element={<AdminPage />} />
         </Route>
         <Route path="/login" element={<LoginPage />} />
       </Routes>

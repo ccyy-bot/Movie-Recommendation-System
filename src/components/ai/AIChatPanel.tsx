@@ -6,8 +6,15 @@ import { Star, Loader2 } from 'lucide-react'
 import MovieDetailModal from '@/components/shared/MovieDetailModal'
 
 export default function AIChatPanel() {
-  const { isOpen, messages, close, isThinking } = useAIStore()
+  const { isOpen, messages, close, isThinking, loadHistoryFromServer } = useAIStore()
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null)
+
+  // 面板打开时从后端加载对话历史
+  useEffect(() => {
+    if (isOpen) {
+      loadHistoryFromServer()
+    }
+  }, [isOpen])
 
   return (
     <>

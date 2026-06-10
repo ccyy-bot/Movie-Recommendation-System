@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Film, Crosshair, BarChart3, Users, Music, Search, LogOut, User } from 'lucide-react'
+import { Film, Crosshair, BarChart3, Users, Music, Search, LogOut, User, Shield, UserCircle } from 'lucide-react'
 import { useAuthStore } from '@/contexts/AuthProvider'
 
 const navItems = [
@@ -87,6 +87,24 @@ export default function Navbar() {
                       <p className="text-sm font-medium">{user.username}</p>
                       <p className="text-xs text-text-secondary truncate">{user.email}</p>
                     </div>
+                    <Link
+                      to="/profile"
+                      onClick={() => setShowUserMenu(false)}
+                      className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-text-secondary hover:text-electric-purple hover:bg-white/5 transition-colors"
+                    >
+                      <UserCircle className="w-4 h-4" />
+                      个人空间
+                    </Link>
+                    {user.role === 'admin' && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setShowUserMenu(false)}
+                        className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-text-secondary hover:text-coral-red hover:bg-white/5 transition-colors"
+                      >
+                        <Shield className="w-4 h-4" />
+                        管理后台
+                      </Link>
+                    )}
                     <button
                       onClick={() => { logout(); setShowUserMenu(false); }}
                       className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-text-secondary hover:text-coral-red hover:bg-white/5 transition-colors"

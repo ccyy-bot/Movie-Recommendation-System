@@ -4,6 +4,8 @@ import type { Movie } from '@/types'
 import { Star, Clock, X, Loader2, ExternalLink } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { hasApiKey } from '@/services/tmdb'
+import MarkButton from './MarkButton'
+import ReviewSection from './ReviewSection'
 
 const TMDB_BASE = 'https://api.themoviedb.org/3'
 
@@ -84,9 +86,11 @@ export default function MovieDetailModal({ movie, onClose }: MovieDetailModalPro
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-card-bg via-card-bg/40 to-transparent" />
-            <div className="absolute bottom-6 left-6">
-              <h2 className="text-2xl font-bold mb-1">{display.title}</h2>
-              <p className="text-text-secondary">{display.titleEn} · {display.year}</p>
+            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+              <div>
+                <h2 className="text-2xl font-bold mb-1">{display.title}</h2>
+                <p className="text-text-secondary">{display.titleEn} · {display.year}</p>
+              </div>
             </div>
           </div>
           <div className="p-6 space-y-4">
@@ -107,13 +111,14 @@ export default function MovieDetailModal({ movie, onClose }: MovieDetailModalPro
                   <span className="text-xs">加载详情中...</span>
                 </div>
               )}
-              <div className="flex gap-2">
-                {display.genres.slice(0, 4).map((g) => (
-                  <span key={g} className="px-2 py-0.5 rounded-full text-xs border border-electric-purple/30 text-electric-purple bg-electric-purple/10">
-                    {g}
-                  </span>
-                ))}
-              </div>
+              <MarkButton movieId={display.id} movieTitle={display.title} />
+            </div>
+            <div className="flex gap-2 flex-wrap">
+              {display.genres.slice(0, 4).map((g) => (
+                <span key={g} className="px-2 py-0.5 rounded-full text-xs border border-electric-purple/30 text-electric-purple bg-electric-purple/10">
+                  {g}
+                </span>
+              ))}
             </div>
             <p className="text-text-secondary leading-relaxed">{display.synopsis}</p>
             {display.director && display.director !== '未知' && (
@@ -134,6 +139,11 @@ export default function MovieDetailModal({ movie, onClose }: MovieDetailModalPro
                   #{t}
                 </span>
               ))}
+            </div>
+
+            {/* 评分评论系统 */}
+            <div className="border-t border-white/10 pt-4">
+              <ReviewSection movieId={display.id} />
             </div>
           </div>
 

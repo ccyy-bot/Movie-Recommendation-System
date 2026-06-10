@@ -3,6 +3,8 @@ import type { ChatMessage, Movie } from '@/types'
 import { useTMDBStore } from '@/contexts/TMDBProvider'
 import { movies as fallbackMovies, getMovieById as fallbackGetById } from '@/data/movies'
 import { chatWithDeepSeek, hasDeepSeekKey } from '@/services/deepseek'
+import { saveChatHistory, loadChatHistory, getUserPortrait } from '@/services/userDataService'
+import { useAuthStore } from '@/contexts/AuthProvider'
 
 function getMovieData() {
   const tmdb = useTMDBStore.getState()
@@ -93,7 +95,26 @@ const greetings = `嗨！我是影荐元AI助手 🎬
 • "推荐科幻高分电影"
 • "诺兰导演的作品有哪些"
 • "有没有治愈系动画电影"
-• "最近评分最高的悬疑片是什么"`
+• "最近评分最高的悬疑片是什么"
+• "分析我的观影偏好" — 获取你的专属品味分析`
+
+function buildPortraitPrompt(): string {
+  const portrait = getUserPortrait()
+  const user = useAuthStore.getState().user
+  if (!user) return ''
+
+  const genreStr = portrait.favoriteGenres.map(g => `${g.genre}(${g.count}次)`).join('、')
+  return `[用户画像信息]
+用户名: ${user.username}
+看过电影: ${portrait.totalWatched} 部
+想看: ${portrait.totalWantToWatch} 部
+评论数: ${portrait.totalReviews} 篇
+平均评分: ${portrait.avgRating}
+活跃度: ${portrait.activityLevel}
+偏好类型: ${genreStr || '暂无数据'}
+
+请基于以上用户画像，分析用户的观影品味，并给出个性化推荐建议。`
+}
 
 interface AIState {
   isOpen: boolean
@@ -103,23 +124,49 @@ interface AIState {
   open: () => void
   close: () => void
   sendMessage: (content: string) => void
+  clearHistory: () => void
+  loadHistoryFromServer: () => Promise<void>
+}
+
+function defaultMessages(): ChatMessage[] {
+  return [{
+    id: '0',
+    role: 'assistant',
+    content: greetings,
+    timestamp: new Date().toISOString(),
+  }]
 }
 
 export const useAIStore = create<AIState>((set, get) => ({
   isOpen: false,
   isThinking: false,
-  messages: [
-    {
-      id: '0',
-      role: 'assistant',
-      content: greetings,
-      timestamp: new Date().toISOString(),
-    },
-  ],
+  messages: defaultMessages(),
 
   toggle: () => set((s) => ({ isOpen: !s.isOpen })),
   open: () => set({ isOpen: true }),
   close: () => set({ isOpen: false }),
+
+  loadHistoryFromServer: async () => {
+    try {
+      const saved = await loadChatHistory()
+      if (saved.length > 0) {
+        const hasGreeting = saved.some(m => m.id === '0')
+        if (!hasGreeting) {
+          set({ messages: [...defaultMessages(), ...saved] })
+        } else {
+          set({ messages: saved })
+        }
+      }
+    } catch {
+      // 后端口不可用，保持默认消息
+    }
+  },
+
+  clearHistory: async () => {
+    const fresh = defaultMessages()
+    set({ messages: fresh })
+    await saveChatHistory(fresh)
+  },
 
   sendMessage: async (content: string) => {
     const msgId = Date.now().toString()
@@ -129,16 +176,17 @@ export const useAIStore = create<AIState>((set, get) => ({
       content,
       timestamp: new Date().toISOString(),
     }
-    set((s) => ({
-      messages: [...s.messages, userMsg],
-      isThinking: true,
-    }))
+    const updatedMessages = [...get().messages, userMsg]
+    set({ messages: updatedMessages, isThinking: true })
+
+    // 检测是否为用户画像分析请求
+    const isPortraitQuery = content.includes('观影偏好') || content.includes('品味分析') || content.includes('分析我的')
 
     try {
       let replyText: string
 
       if (hasDeepSeekKey()) {
-        const history = get().messages
+        const history = updatedMessages
           .filter(m => m.id !== '0')
           .slice(-10)
           .map(m => ({
@@ -146,11 +194,28 @@ export const useAIStore = create<AIState>((set, get) => ({
             content: m.content,
           }))
 
-        const systemPrompt = buildSystemPrompt()
-        replyText = await chatWithDeepSeek([
-          { role: 'system', content: systemPrompt },
-          ...history,
-        ])
+        if (isPortraitQuery) {
+          const portraitPrompt = buildPortraitPrompt()
+          const systemPrompt = buildSystemPrompt() + `\n\n${portraitPrompt}\n请根据以上用户画像，生成一份详细的观影品味分析报告，包括：1. 用户偏好类型总结 2. 观影风格分析 3. 个性化推荐方向。语气亲切专业，300字以内。`
+          replyText = await chatWithDeepSeek([
+            { role: 'system', content: systemPrompt },
+            ...history,
+          ])
+        } else {
+          const systemPrompt = buildSystemPrompt()
+          replyText = await chatWithDeepSeek([
+            { role: 'system', content: systemPrompt },
+            ...history,
+          ])
+        }
+      } else if (isPortraitQuery) {
+        const portrait = getUserPortrait()
+        const user = useAuthStore.getState().user
+        if (portrait.favoriteGenres.length > 0) {
+          replyText = `【你的观影品味分析】\n\n偏好类型：${portrait.favoriteGenres.map(g => g.genre).join('、')}\n看过：${portrait.totalWatched} 部 | 想看：${portrait.totalWantToWatch} 部\n评论：${portrait.totalReviews} 篇 | 平均评分：${portrait.avgRating}\n活跃度：${portrait.activityLevel}\n\n你偏好${portrait.favoriteGenres[0]?.genre || '多种'}类型电影，建议继续探索相关高分作品。去「个人空间」查看更多详细分析。`
+        } else {
+          replyText = '你还没有足够的观影数据来分析品味。建议：\n1. 去「电影探针」完成兴趣探测\n2. 标记看过的电影\n3. 给喜欢的电影评分评论\n\n完成这些后，我就能为你精准分析啦！'
+        }
       } else {
         replyText = '已为你找到以下推荐电影，请查看下方卡片。'
       }
@@ -161,14 +226,15 @@ export const useAIStore = create<AIState>((set, get) => ({
         id: (Date.now() + 1).toString(),
         role: 'assistant',
         content: replyText || '已为你分析，请查看推荐结果。',
-        movies: respMovies.length > 0 ? respMovies : undefined,
+        movies: !isPortraitQuery && respMovies.length > 0 ? respMovies : undefined,
         timestamp: new Date().toISOString(),
       }
 
-      set((s) => ({
-        messages: [...s.messages, aiMsg],
-        isThinking: false,
-      }))
+      const finalMessages = [...updatedMessages, aiMsg]
+      set({ messages: finalMessages, isThinking: false })
+
+      // 持久化保存对话历史
+      saveChatHistory(finalMessages)
     } catch {
       const respMovies = matchMoviesByQuery(content)
 
@@ -180,10 +246,11 @@ export const useAIStore = create<AIState>((set, get) => ({
         timestamp: new Date().toISOString(),
       }
 
-      set((s) => ({
-        messages: [...s.messages, aiMsg],
-        isThinking: false,
-      }))
+      const finalMessages = [...updatedMessages, aiMsg]
+      set({ messages: finalMessages, isThinking: false })
+
+      // 持久化保存对话历史
+      saveChatHistory(finalMessages)
     }
   },
 }))

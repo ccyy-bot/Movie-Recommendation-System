@@ -1,0 +1,10 @@
+[
+  {
+    "username": "admin",
+    "email": "admin@qq.com",
+    "password": "admin",
+    "avatar": "A",
+    "role": "admin",
+    "createdAt": "2026-06-09T19:29:46.544Z"
+  }
+]
