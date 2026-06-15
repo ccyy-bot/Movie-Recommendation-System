@@ -123,6 +123,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         role: res.user.role as 'user' | 'admin',
       }
       saveUser(user)
+      // 同时写入 localStorage，确保管理后台能读取到新用户
+      localRegister(username, email, password)
       set({ user, isLoggedIn: true, justLoggedIn: true })
       return { success: true }
     } catch (e: unknown) {

@@ -142,6 +142,7 @@ export interface AdminStats {
 // 用户会话（AI对话历史）
 export interface ChatSession {
   id: string
+  title: string
   messages: ChatMessage[]
   createdAt: string
   updatedAt: string

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "chat_1781536241052",
+    "messages": [
+      {
+        "id": "0",
+        "role": "assistant",
+        "content": "嗨！我是影荐元AI助手 🎬\n我接入了 DeepSeek 大模型，可以读取平台所有电影数据，为你提供智能推荐！\n\n你可以问我：\n• \"推荐科幻高分电影\"\n• \"诺兰导演的作品有哪些\"\n• \"有没有治愈系动画电影\"\n• \"最近评分最高的悬疑片是什么\"\n• \"分析我的观影偏好\" — 获取你的专属品味分析",
+        "timestamp": "2026-06-15T15:02:02.161Z"
+      },
+      {
+        "id": "1781536239372",
+        "role": "user",
+        "content": "今天我心情不错，想谈恋爱了，给我推荐一些适合我看的电影",
+        "timestamp": "2026-06-15T15:10:39.372Z"
+      },
+      {
+        "id": "1781536241050",
+        "role": "assistant",
+        "content": "根据您的好心情和恋爱需求，推荐以下电影：  \n《穿普拉达的女王》剧情喜剧，轻松又浪漫；《肖申克的救赎》虽非爱情片，但剧情温暖治愈；《海岸好春光》氛围温馨，适合放松心情。祝您观影愉快！",
+        "movies": [
+          {
+            "id": "1007757",
+            "title": "奇幻变身大冒险",
+            "titleEn": "Swapped",
+            "year": 2026,
+            "poster": "https://image.tmdb.org/t/p/w500/4vGvKIWUyOJkaoYcywAJEswv0ot.jpg",
+            "rating": 9,
+            "duration": 0,
+            "genres": [
+              "冒险",
+              "动画",
+              "家庭",
+              "奇幻"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "森林中的一个小生物和一只高贵的鸟突然互换了身体，他们不得不结伴而行，共同应对此生最疯狂的冒险。",
+            "tags": [
+              "冒险",
+              "动画",
+              "家庭",
+              "奇幻"
+            ],
+            "popularity": 181
+          },
+          {
+            "id": "687163",
+            "title": "挽救计划",
+            "titleEn": "Project Hail Mary",
+            "year": 2026,
+            "poster": "https://image.tmdb.org/t/p/w500/qf8HaEGNUFXU6nVAq9BVEk4Tiqb.jpg",
+            "rating": 8.7,
+            "duration": 0,
+            "genres": [
+              "科幻",
+              "冒险"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "太阳正在被“吃”掉，绝望吞噬地球。一名“平凡”的中学教师背负全人类的希望，踏上“太空不归路”。末路孤旅中，他意外遇到一位外星萌友，一个同样身陷绝境的外星工程师，这对“宇宙搭子”成了两个文明最后的救命稻草。他们能否在资源紧缺的情况下攻克重重科学谜 题，寻回唯一的希望火种？",
+            "tags": [
+              "科幻",
+              "冒险"
+            ],
+            "popularity": 172
+          },
+          {
+            "id": "278",
+            "title": "肖申克的救赎",
+            "titleEn": "The Shawshank Redemption",
+            "year": 1994,
+            "poster": "https://image.tmdb.org/t/p/w500/Aqo8yM5S5ZEdlcyeBBxj7s0vkTf.jpg",
+            "rating": 8.7,
+            "duration": 0,
+            "genres": [
+              "剧情",
+              "犯罪"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "安迪·杜佛兰被错判谋杀妻子及其情人，在缅因州肖申克服刑，判处两项无期徒刑接连执行。影片背景设定于1940年代，展现安迪如何在残酷的监狱环境中艰难求生，甚至赢得狱友们的敬重——尤其是与老囚徒“瑞德”·雷丁之间深厚的友谊。",
+            "tags": [
+              "剧情",
+              "犯罪"
+            ],
+            "popularity": 91
+          },
+          {
+            "id": "936075",
+            "title": "迈克尔·杰克逊：巨星之路",
+            "titleEn": "Michael",
+            "year": 2026,
+            "poster": "https://image.tmdb.org/t/p/w500/1hPSbiyfAhtWAIBf2XtDPA0NyvS.jpg",
+            "rating": 8.6,
+            "duration": 0,
+            "genres": [
+              "音乐",
+              "剧情"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "　　本片将通过一段从未展现过的深度视角，真实记录传奇巨星迈克尔·杰克逊的复杂人生。影片不仅再现了他最具标志性的艺术表演瞬间，更深入挖掘了他的内心世界——从天才神童的成长阵痛到全球偶像背后的争议与坚韧，全面呈现这位伟大艺术家的辉煌与坎坷。",
+            "tags": [
+              "音乐",
+              "剧情"
+            ],
+            "popularity": 611
+          },
+          {
+            "id": "1439930",
+            "title": "惩罚者：最后一击",
+            "titleEn": "The Punisher: One Last Kill",
+            "year": 2026,
+            "poster": "https://image.tmdb.org/t/p/w500/sjlVRbsB33Mzt26vKRxoGPV0YZC.jpg",
+            "rating": 8.4,
+            "duration": 0,
+            "genres": [
+              "动作",
+              "剧情",
+              "犯罪"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "弗兰克·卡斯特想在复仇之外，追求更有意义的目标，但他却意外地被拉回战场。",
+            "tags": [
+              "动作",
+              "剧情",
+              "犯罪"
+            ],
+            "popularity": 173
+          },
+          {
+            "id": "1226863",
+            "title": "超级马力欧银河大电影",
+            "titleEn": "The Super Mario Galaxy Movie",
+            "year": 2026,
+            "poster": "https://image.tmdb.org/t/p/w500/7tLVCMnGg0Q3rWlkoBjdKA0S57R.jpg",
+            "rating": 8.2,
+            "duration": 0,
+            "genres": [
+              "家庭",
+              "喜剧",
+              "冒险",
+              "奇幻",
+              "动画"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "重返奇妙世界，探索浩瀚宇宙，罗莎塔公主、酷霸Jr.、耀西等更多惊喜角色登场，开拓更宏大酷炫的版图，呈现更精彩纷呈的冒险。",
+            "tags": [
+              "家庭",
+              "喜剧",
+              "冒险",
+              "奇幻"
+            ],
+            "popularity": 335
+          }
+        ],
+        "timestamp": "2026-06-15T15:10:41.049Z"
+      }
+    ],
+    "createdAt": "2026-06-15T15:10:41.052Z",
+    "updatedAt": "2026-06-15T15:10:41.052Z"
+  }
+]

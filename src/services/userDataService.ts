@@ -2,7 +2,7 @@
  * 用户数据服务层 — 对接后端 Express API (http://localhost:3001)
  * 后端不可用时自动回退到 localStorage
  */
-import type { UserMovieMark, WatchStatus, Review, ChatMessage, MovieRatingAggregate, UserPortrait, User } from '@/types'
+import type { UserMovieMark, WatchStatus, Review, ChatMessage, ChatSession, MovieRatingAggregate, UserPortrait, User } from '@/types'
 import { useAuthStore } from '@/contexts/AuthProvider'
 import { movies as fallbackMovies, getMovieById } from '@/data/movies'
 import {
@@ -180,24 +180,37 @@ export function getMovieRatingAggregate(movieId: string): MovieRatingAggregate {
 
 // ============ AI 对话历史 ============
 
-export async function saveChatHistory(messages: ChatMessage[]): Promise<void> {
+export async function saveChatSessions(sessions: ChatSession[]): Promise<void> {
   if (useBackend && isLoggedIn()) {
     try {
-      await apiSaveChatHistory(messages)
+      // 后端口 API 暂存扁平消息数组（会话管理是前端特性）
+      const flatMessages = sessions.flatMap(s => s.messages)
+      await apiSaveChatHistory(flatMessages)
       return
     } catch { /* 回退 */ }
   }
-  write(storageKey('chat_messages'), messages.slice(-50))
+  write(storageKey('chat_sessions'), sessions)
 }
 
-export async function loadChatHistory(): Promise<ChatMessage[]> {
+export async function loadChatSessions(): Promise<ChatSession[]> {
   if (useBackend && isLoggedIn()) {
     try {
       const result = await apiLoadChatHistory()
-      return result as ChatMessage[]
+      // 后端口返回扁平消息数组，包装为单会话
+      if (Array.isArray(result) && result.length > 0) {
+        const now = new Date().toISOString()
+        return [{
+          id: 'server-session',
+          title: '历史对话',
+          messages: result as unknown as ChatMessage[],
+          createdAt: now,
+          updatedAt: now,
+        }]
+      }
+      return []
     } catch { /* 回退 */ }
   }
-  return read<ChatMessage[]>(storageKey('chat_messages'), [])
+  return read<ChatSession[]>(storageKey('chat_sessions'), [])
 }
 
 export function clearChatHistory(): void {
