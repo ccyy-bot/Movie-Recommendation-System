@@ -10,7 +10,6 @@ import marksRouter from './routes/marks'
 import reviewsRouter from './routes/reviews'
 import chatRouter from './routes/chat'
 import adminRouter from './routes/admin'
-import recRouter from './routes/recommendation'
 
 const app = express()
 const PORT = Number(process.env.PORT) || 3001
@@ -24,7 +23,6 @@ app.use('/api', marksRouter)
 app.use('/api', reviewsRouter)
 app.use('/api', chatRouter)
 app.use('/api/admin', adminRouter)
-app.use('/api', recRouter)
 
 // 健康检查
 app.get('/api/health', (_req, res) => {
