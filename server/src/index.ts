@@ -10,9 +10,10 @@ import marksRouter from './routes/marks'
 import reviewsRouter from './routes/reviews'
 import chatRouter from './routes/chat'
 import adminRouter from './routes/admin'
+import recRouter from './routes/recommendation'
 
 const app = express()
-const PORT = process.env.PORT || 3001
+const PORT = Number(process.env.PORT) || 3001
 
 app.use(cors())
 app.use(express.json())
@@ -23,13 +24,14 @@ app.use('/api', marksRouter)
 app.use('/api', reviewsRouter)
 app.use('/api', chatRouter)
 app.use('/api/admin', adminRouter)
+app.use('/api', recRouter)
 
 // 健康检查
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() })
 })
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n  影荐元后端服务已启动`)
   console.log(`  地址: http://localhost:${PORT}`)
   console.log(`  数据目录: server/data/\n`)

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "chat_1781663242358",
+    "messages": [
+      {
+        "id": "1781663240542",
+        "role": "user",
+        "content": "你好",
+        "timestamp": "2026-06-17T02:27:20.542Z"
+      },
+      {
+        "id": "1781663242042",
+        "role": "assistant",
+        "content": "你好！欢迎来到影荐元！我是你的AI电影助手，很高兴为你服务。请问你想看什么类型的电影？比如科幻、冒险、剧情、犯罪，还是其他类型？告诉我你的喜好，我马上为你推荐高分佳作！",
+        "movies": [
+          {
+            "id": "2",
+            "title": "肖申克的救赎",
+            "titleEn": "The Shawshank Redemption",
+            "year": 1994,
+            "poster": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=movie%20poster%20for%20Shawshank%20Redemption%20movie%20poster%20dramatic%20prison%20scene%2C%20cinematic%20style%2C%20high%20quality&image_size=portrait_4_3",
+            "rating": 9.7,
+            "duration": 142,
+            "genres": [
+              "剧情",
+              "犯罪"
+            ],
+            "director": "弗兰克·德拉邦特",
+            "cast": [
+              "蒂姆·罗宾斯",
+              "摩根·弗里曼"
+            ],
+            "synopsis": "一个银行家被误判杀害妻子及其情人，在肖申克监狱中经历了种种磨难，最终凭借智慧与毅力重获自由。",
+            "tags": [
+              "希望",
+              "自由",
+              "友谊",
+              "经典",
+              "越狱"
+            ],
+            "popularity": 98
+          },
+          {
+            "id": "10",
+            "title": "辛德勒的名单",
+            "titleEn": "Schindler's List",
+            "year": 1993,
+            "poster": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=movie%20poster%20for%20Schindlers%20List%20movie%20poster%20black%20and%20white%20red%20coat%2C%20cinematic%20style%2C%20high%20quality&image_size=portrait_4_3",
+            "rating": 9.5,
+            "duration": 195,
+            "genres": [
+              "剧情",
+              "历史",
+              "战争"
+            ],
+            "director": "史蒂文·斯皮尔伯格",
+            "cast": [
+              "连姆·尼森",
+              "拉尔夫·费因斯",
+              "本·金斯利"
+            ],
+            "synopsis": "德国商人辛德勒在二战期间，倾家荡产保护了1100多名犹太人的生命。",
+            "tags": [
+              "二战",
+              "人性",
+              "战争",
+              "经典",
+              "感人"
+            ],
+            "popularity": 87
+          },
+          {
+            "id": "15",
+            "title": "阿甘正传",
+            "titleEn": "Forrest Gump",
+            "year": 1994,
+            "poster": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=movie%20poster%20for%20Forrest%20Gump%20movie%20poster%20running%20man%20bench%2C%20cinematic%20style%2C%20high%20quality&image_size=portrait_4_3",
+            "rating": 9.5,
+            "duration": 142,
+            "genres": [
+              "剧情",
+              "爱情"
+            ],
+            "director": "罗伯特·泽米吉斯",
+            "cast": [
+              "汤姆·汉克斯",
+              "罗宾·怀特"
+            ],
+            "synopsis": "智商只有75的阿甘，凭借着自己的执着和纯真，在人生道路上创造了一个又一个奇迹。",
+            "tags": [
+              "励志",
+              "人生",
+              "经典",
+              "美国梦",
+              "爱情"
+            ],
+            "popularity": 97
+          },
+          {
+            "id": "1",
+            "title": "星际穿越",
+            "titleEn": "Interstellar",
+            "year": 2014,
+            "poster": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=movie%20poster%20for%20Interstellar%20space%20movie%20poster%20with%20black%20hole%20and%20spaceship%2C%20cinematic%20style%2C%20high%20quality&image_size=portrait_4_3",
+            "rating": 9.4,
+            "duration": 169,
+            "genres": [
+              "科幻",
+              "冒险",
+              "剧情"
+            ],
+            "director": "克里斯托弗·诺兰",
+            "cast": [
+              "马修·麦康纳",
+              "安妮·海瑟薇",
+              "杰西卡·查斯坦"
+            ],
+            "synopsis": "一队探险家利用他们针对虫洞的新发现，超越人类对于太空旅行的极限，从而开始在广袤的宇宙中进行星际航行的故事。",
+            "tags": [
+              "太空",
+              "时间",
+              "亲情",
+              "硬科幻",
+              "诺兰"
+            ],
+            "popularity": 95
+          },
+          {
+            "id": "5",
+            "title": "千与千寻",
+            "titleEn": "Spirited Away",
+            "year": 2001,
+            "poster": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=movie%20poster%20for%20Spirited%20Away%20anime%20movie%20poster%20magical%20bathhouse%2C%20cinematic%20style%2C%20high%20quality&image_size=portrait_4_3",
+            "rating": 9.4,
+            "duration": 125,
+            "genres": [
+              "动画",
+              "奇幻",
+              "冒险"
+            ],
+            "director": "宫崎骏",
+            "cast": [
+              "柊瑠美",
+              "入野自由"
+            ],
+            "synopsis": "少女千寻意外来到神灵世界，为了救因贪吃而变成猪的父母，她在汤屋工作，经历了一段奇妙的成长之旅。",
+            "tags": [
+              "宫崎骏",
+              "成长",
+              "奇幻",
+              "日本动画",
+              "温暖"
+            ],
+            "popularity": 92
+          },
+          {
+            "id": "6",
+            "title": "这个杀手不太冷",
+            "titleEn": "Léon: The Professional",
+            "year": 1994,
+            "poster": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=movie%20poster%20for%20Leon%20the%20Professional%20movie%20poster%20assassin%20and%20girl%2C%20cinematic%20style%2C%20high%20quality&image_size=portrait_4_3",
+            "rating": 9.4,
+            "duration": 110,
+            "genres": [
+              "剧情",
+              "动作",
+              "犯罪"
+            ],
+            "director": "吕克·贝松",
+            "cast": [
+              "让·雷诺",
+              "娜塔莉·波特曼",
+              "加里·奥德曼"
+            ],
+            "synopsis": "职业杀手莱昂无意间搭救了一个全家被杀害的叛逆女孩玛蒂尔达，二人之间产生了一种奇妙的感情。",
+            "tags": [
+              "杀手",
+              "萝莉",
+              "温情",
+              "经典",
+              "法国电影"
+            ],
+            "popularity": 93
+          }
+        ],
+        "timestamp": "2026-06-17T02:27:22.041Z"
+      }
+    ],
+    "createdAt": "2026-06-17T02:27:22.358Z",
+    "updatedAt": "2026-06-17T02:27:22.358Z"
+  }
+]

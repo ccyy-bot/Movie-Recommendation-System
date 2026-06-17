@@ -1,8 +1,8 @@
 /**
  * 前端 API 客户端 — 与后端 Express 服务对接
- * 后端地址: http://localhost:3001
+ * 后端端口: 3001，地址与前端同源（自动跟随前端 IP）
  */
-const API_BASE = 'http://localhost:3001/api'
+const API_BASE = `http://${window.location.hostname}:3001/api`
 
 function getAuthHeaders(): Record<string, string> {
   const user = getCurrentUserEmail()
@@ -128,7 +128,9 @@ export async function apiClearChatHistory() {
 export async function apiAdminStats() {
   return request<{
     totalUsers: number; totalMovies: number; totalReviews: number; totalMarks: number;
-    activeUsersToday: number; mostWantedMovies: { movieId: string; title: string; count: number }[];
+    activeUsersToday: number; 
+    topRatedMovies: { movieId: string; title: string; avgRating: number; count: number }[];
+    mostWantedMovies: { movieId: string; title: string; count: number }[];
     mostWatchedMovies: { movieId: string; title: string; count: number }[];
     recentReviews: { id: string; movieId: string; userName: string; userAvatar: string; rating: number; content: string; createdAt: string }[];
     genrePopularity: { genre: string; watchCount: number; wantCount: number }[];

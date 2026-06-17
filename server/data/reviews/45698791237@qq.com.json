@@ -1,0 +1,35 @@
+[
+  {
+    "id": "review_1781661784196_hsl254",
+    "movieId": "2",
+    "userId": "45698791237@qq.com",
+    "userName": "0.8",
+    "userAvatar": "4",
+    "rating": 10,
+    "content": "好看爱看",
+    "likes": 0,
+    "createdAt": "2026-06-17T02:03:04.196Z"
+  },
+  {
+    "id": "review_1781661813175_3h2cmw",
+    "movieId": "7",
+    "userId": "45698791237@qq.com",
+    "userName": "0.8",
+    "userAvatar": "4",
+    "rating": 9,
+    "content": "o.0",
+    "likes": 0,
+    "createdAt": "2026-06-17T02:03:33.175Z"
+  },
+  {
+    "id": "review_1781661827780_wswv33",
+    "movieId": "14",
+    "userId": "45698791237@qq.com",
+    "userName": "0.8",
+    "userAvatar": "4",
+    "rating": 10,
+    "content": "0.o",
+    "likes": 0,
+    "createdAt": "2026-06-17T02:03:47.780Z"
+  }
+]

@@ -1,6 +1,6 @@
 import { useState, useEffect, Component } from 'react'
 import { useAuthStore } from '@/contexts/AuthProvider'
-import { getAllRegisteredUsers, getAdminStats } from '@/services/userDataService'
+import { getAllRegisteredUsers, fetchAllRegisteredUsers, fetchAdminStats, deleteUserAdmin, deleteReview as deleteReviewService } from '@/services/userDataService'
 import { movies as fallbackMovies } from '@/data/movies'
 import { useTMDBStore } from '@/contexts/TMDBProvider'
 import type { User, Review } from '@/types'
@@ -122,19 +122,19 @@ function BarRow({ label, pct, color, count }: {
 export default function AdminPage() {
   const { user, isLoggedIn } = useAuthStore()
   const [users, setUsers] = useState<User[]>([])
-  const [stats, setStats] = useState<ReturnType<typeof getAdminStats> | null>(null)
+  const [stats, setStats] = useState<Awaited<ReturnType<typeof fetchAdminStats>> | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [sortField, setSortField] = useState<'username' | 'email' | 'role'>('username')
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
 
-  const loadData = () => {
+  const loadData = async () => {
     try {
       console.log('[Admin] loadData start')
-      const allUsers = getAllRegisteredUsers()
+      const allUsers = await fetchAllRegisteredUsers()
       console.log('[Admin] users loaded:', allUsers.length)
-      const s = getAdminStats()
+      const s = await fetchAdminStats(allUsers)
       console.log('[Admin] stats loaded')
       const tmdb = useTMDBStore.getState()
       s.totalMovies = tmdb.isTMDB && tmdb.popularMovies?.length > 0
@@ -217,27 +217,11 @@ export default function AdminPage() {
 
   const handleDeleteUser = (email: string) => {
     if (email === 'admin@qq.com') return
-    const prefixes = ['marks', 'reviews', 'chat_sessions', 'probe_results', 'probe_prefs']
-    prefixes.forEach(p => localStorage.removeItem(p + '_' + email))
-    localStorage.removeItem('user_' + email)
-    loadData()
+    deleteUserAdmin(email).then(() => loadData())
   }
 
   const handleDeleteReview = (reviewId: string) => {
-    const allUsers = getAllRegisteredUsers()
-    for (const u of allUsers) {
-      try {
-        const raw = localStorage.getItem('reviews_' + u.email)
-        if (raw) {
-          const rl: Review[] = JSON.parse(raw)
-          const filtered = rl.filter(r => r.id !== reviewId)
-          if (filtered.length !== rl.length) {
-            localStorage.setItem('reviews_' + u.email, JSON.stringify(filtered))
-          }
-        }
-      } catch { /* ignore */ }
-    }
-    loadData()
+    deleteReviewService(reviewId).then(() => loadData())
   }
 
   const handleSort = (field: typeof sortField) => {
@@ -336,35 +320,6 @@ export default function AdminPage() {
             ) : <p style={{ color: C.gray, fontSize: 12, textAlign: 'center', padding: 40 }}>暂无数据</p>}
           </Section>
         </div>
-
-        {/* 类型热度 */}
-        <Section title="类型热度分布">
-          {s.genrePopularity.length > 0 ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 8 }}>
-              {s.genrePopularity.map(g => {
-                const total = g.watchCount + g.wantCount
-                const maxV = Math.max(...s.genrePopularity.map(x => x.watchCount + x.wantCount), 1)
-                const pct = (total / maxV) * 100
-                return (
-                  <div key={g.genre} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ color: C.white, fontSize: 12, width: 48, textAlign: 'right' }}>{g.genre}</span>
-                    <div style={{ flex: 1, height: 20, borderRadius: 10, overflow: 'hidden', background: 'rgba(255,255,255,0.05)', display: 'flex' }}>
-                      <div style={{
-                        width: ((g.watchCount / (total || 1)) * pct) + '%',
-                        height: '100%', background: C.green, opacity: 0.8,
-                      }} title={'看过: ' + g.watchCount} />
-                      <div style={{
-                        width: ((g.wantCount / (total || 1)) * pct) + '%',
-                        height: '100%', background: C.yellow, opacity: 0.6,
-                      }} title={'想看: ' + g.wantCount} />
-                    </div>
-                    <span style={{ color: C.gray, fontSize: 11, width: 40, textAlign: 'right' }}>{total}次</span>
-                  </div>
-                )
-              })}
-            </div>
-          ) : <p style={{ color: C.gray, fontSize: 12, textAlign: 'center', padding: 40 }}>暂无类型数据</p>}
-        </Section>
 
         {/* 最近评论 */}
         <Section title={'最近评论 (' + s.recentReviews.length + ')'}>

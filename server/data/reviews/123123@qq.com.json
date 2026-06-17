@@ -1,0 +1,35 @@
+[
+  {
+    "id": "review_1781658522014_34v7zw",
+    "movieId": "83533",
+    "userId": "123123@qq.com",
+    "userName": "liyongqi",
+    "userAvatar": "1",
+    "rating": 10,
+    "content": "非常好看",
+    "likes": 0,
+    "createdAt": "2026-06-17T01:08:42.014Z"
+  },
+  {
+    "id": "review_1781660967389_8imcoq",
+    "movieId": "1311031",
+    "userId": "123123@qq.com",
+    "userName": "liyongqi",
+    "userAvatar": "1",
+    "rating": 10,
+    "content": "非常热血",
+    "likes": 0,
+    "createdAt": "2026-06-17T01:49:27.389Z"
+  },
+  {
+    "id": "review_1781661695155_h0pafh",
+    "movieId": "1327819",
+    "userId": "123123@qq.com",
+    "userName": "liyongqi",
+    "userAvatar": "1",
+    "rating": 8,
+    "content": "看起来挺不错的，非常期待",
+    "likes": 0,
+    "createdAt": "2026-06-17T02:01:35.155Z"
+  }
+]

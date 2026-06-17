@@ -1,0 +1,38 @@
+# 影荐元智能电影推荐系统V1.0 — 源代码提交清单
+# 按软著要求：前30页 + 后30页 = 共60页，每页50行
+# 文件按出现顺序编排，优先级：业务逻辑 > 核心组件 > 类型定义 > UI组件
+# 页眉格式：影荐元智能电影推荐系统V1.0 — 第X页/共60页
+
+# ====== 前30页：程序入口 + 核心业务层 + 核心状态管理 ======
+src/main.tsx                        # 第1页：程序入口页
+src/App.tsx                         # 第1-2页：根组件
+src/types/index.ts                  # 第2-4页：完整类型定义体系（130行）
+src/services/userDataService.ts     # 第5-13页：推荐算法核心（协同过滤+评分聚合+用户画像，452行）
+src/services/tmdb.ts                # 第13-17页：TMDB API集成（248行）
+src/services/userPreferences.ts     # 第18-20页：用户偏好计算引擎（149行）
+src/services/apiClient.ts           # 第21-22页：API客户端与降级策略（120行）
+src/services/soundtrack.ts          # 第23-24页：原声数据服务（110行）
+src/services/deepseek.ts            # 第25页：DeepSeek API封装（41行）
+src/contexts/AIProvider.tsx         # 第26-30页：AI对话状态管理（376行）
+
+# ====== 后30页：核心组件 + 后端代码 + 自定义Hooks ======
+src/contexts/TMDBProvider.tsx       # 第31-34页：电影数据全局状态管理（305行）
+src/components/ai/AIChatPanel.tsx   # 第35-38页：AI对话面板完整实现（287行）
+src/components/probe/ProbeCard.tsx  # 第39页：探针拖拽交互卡片（86行）
+src/contexts/PlayerProvider.tsx     # 第40-41页：播放器状态管理（132行）
+src/contexts/AuthProvider.tsx       # 第42-43页：认证状态管理（130行）
+src/hooks/useTypewriter.ts          # 第44页：打字机动画hook（29行）
+src/hooks/useNumberAnimation.ts     # 第44页：数字滚动动画hook（21行）
+
+# 后端代码
+server/src/index.ts                 # 第45页：后端入口
+server/src/store.ts                 # 第46-49页：数据持久层（JSON存储+CRUD）
+server/src/routes/auth.ts           # 第50页：认证路由
+server/src/routes/marks.ts          # 第51页：标记路由
+server/src/routes/reviews.ts        # 第52页：评论路由
+server/src/routes/chat.ts           # 第53页：AI对话路由
+server/src/routes/admin.ts          # 第54页：管理后台路由
+
+# 核心页面
+src/pages/AdminPage.tsx             # 第55-58页：管理后台（501行）
+src/pages/MoviePage.tsx             # 第58-60页：电影详情页（399行）

@@ -9,6 +9,7 @@ import {
   apiGetMarks, apiSetMark, apiRemoveMark,
   apiGetMyReviews, apiGetMyReviewForMovie, apiGetMovieReviews, apiSubmitReview, apiDeleteReview,
   apiLoadChatHistory, apiSaveChatHistory,
+  apiAdminUsers, apiAdminDeleteUser, apiAdminStats,
   getCurrentUserEmail, isLoggedIn,
 } from './apiClient'
 
@@ -53,6 +54,8 @@ export async function setMark(movieId: string, status: WatchStatus): Promise<Use
   if (useBackend && isLoggedIn()) {
     try {
       const marks = await apiSetMark(movieId, status)
+      // 同步到 localStorage，确保 getMarks() 离线可用 + 管理后台可见
+      write(storageKey('marks'), marks)
       return marks
     } catch { /* 后端不可用，回退 */ }
   }
@@ -65,7 +68,9 @@ export async function setMark(movieId: string, status: WatchStatus): Promise<Use
 export async function removeMark(movieId: string): Promise<UserMovieMark[]> {
   if (useBackend && isLoggedIn()) {
     try {
-      return await apiRemoveMark(movieId)
+      const marks = await apiRemoveMark(movieId)
+      write(storageKey('marks'), marks)
+      return marks
     } catch { /* 回退 */ }
   }
   const marks = getMarks().filter(m => m.movieId !== movieId)
@@ -111,7 +116,12 @@ export async function addReview(movieId: string, rating: number, content: string
 
   if (useBackend) {
     try {
-      return await apiSubmitReview(movieId, rating, content, user.username, user.avatar)
+      const review = await apiSubmitReview(movieId, rating, content, user.username, user.avatar)
+      // 同步到 localStorage
+      const reviews = getReviews().filter(r => !(r.movieId === movieId && r.userId === user.email))
+      reviews.push(review)
+      write(storageKey('reviews'), reviews)
+      return review
     } catch { /* 回退 */ }
   }
 
@@ -131,6 +141,9 @@ export async function deleteReview(reviewId: string): Promise<void> {
   if (useBackend && isLoggedIn()) {
     try {
       await apiDeleteReview(reviewId)
+      // 同步到 localStorage
+      const reviews = getReviews().filter(r => r.id !== reviewId)
+      write(storageKey('reviews'), reviews)
       return
     } catch { /* 回退 */ }
   }
@@ -297,6 +310,97 @@ export function getAllRegisteredUsers(): User[] {
   return users.filter((u, i, arr) => arr.findIndex(x => x.email === u.email) === i)
 }
 
+// 优先从后端获取用户列表，失败回退到 localStorage
+export async function fetchAllRegisteredUsers(): Promise<User[]> {
+  if (useBackend && isLoggedIn()) {
+    try {
+      const backendUsers = await apiAdminUsers()
+      if (backendUsers && backendUsers.length > 0) {
+        const users: User[] = [{
+          username: '管理员',
+          email: 'admin@qq.com',
+          avatar: 'A',
+          role: 'admin' as const,
+        }]
+        for (const u of backendUsers) {
+          if (u.email === 'admin@qq.com') continue
+          users.push({
+            username: u.username || u.email.split('@')[0] || '用户',
+            email: u.email,
+            avatar: u.avatar || u.email.charAt(0).toUpperCase(),
+            role: (u.role as 'user' | 'admin') || 'user',
+          })
+        }
+        // 同时同步到 localStorage，以便离线也能看到
+        for (const u of backendUsers) {
+          if (u.email === 'admin@qq.com') continue
+          if (!localStorage.getItem('user_' + u.email)) {
+            localStorage.setItem('user_' + u.email, JSON.stringify({
+              username: u.username,
+              email: u.email,
+              password: '',
+            }))
+          }
+        }
+        return users
+      }
+    } catch { /* 回退到 localStorage */ }
+  }
+  return getAllRegisteredUsers()
+}
+
+// 优先从后端获取统计数据，失败回退到本地计算
+export async function fetchAdminStats(existingUsers: User[]) {
+  // 本地统计始终计算（正确解析电影标题和类型）
+  const localStats = getAdminStats(existingUsers)
+
+  if (useBackend && isLoggedIn()) {
+    try {
+      const backendStats = await apiAdminStats()
+      // 后端返回 movieId 和计数，前端负责解析标题
+      const resolveList = (items: { movieId: string; title: string; avgRating?: number; count: number }[]) =>
+        items.map(i => ({ ...i, title: resolveMovieTitle(i.movieId), avgRating: i.avgRating ?? 0 }))
+
+      return {
+        ...localStats,
+        totalUsers: backendStats.totalUsers || localStats.totalUsers,
+        totalReviews: backendStats.totalReviews || localStats.totalReviews,
+        totalMarks: backendStats.totalMarks || localStats.totalMarks,
+        activeUsersToday: backendStats.activeUsersToday || localStats.activeUsersToday,
+        // 排行榜：后端数据（全局计数）+ 前端标题解析
+        topRatedMovies: backendStats.topRatedMovies?.length
+          ? resolveList(backendStats.topRatedMovies) : localStats.topRatedMovies,
+        mostWantedMovies: backendStats.mostWantedMovies?.length
+          ? resolveList(backendStats.mostWantedMovies) : localStats.mostWantedMovies,
+        mostWatchedMovies: backendStats.mostWatchedMovies?.length
+           ? resolveList(backendStats.mostWatchedMovies) : localStats.mostWatchedMovies,
+         // 最近评论：优先使用后端全局数据（含所有设备用户评论）
+         recentReviews: (backendStats.recentReviews?.length
+           ? backendStats.recentReviews as Review[]
+           : localStats.recentReviews),
+       }
+    } catch { /* 后端不可用，回退 */ }
+  }
+  return localStats
+}
+
+// 删除用户：优先调用后端，同时清理本地 localStorage
+export async function deleteUserAdmin(email: string): Promise<void> {
+  if (email === 'admin@qq.com') return
+
+  // 清理本地
+  const prefixes = ['marks', 'reviews', 'chat_sessions', 'probe_results', 'probe_prefs']
+  prefixes.forEach(p => localStorage.removeItem(p + '_' + email))
+  localStorage.removeItem('user_' + email)
+
+  // 调用后端
+  if (useBackend && isLoggedIn()) {
+    try {
+      await apiAdminDeleteUser(email)
+    } catch { /* 后端不可用时已通过本地清理 */ }
+  }
+}
+
 // 解析电影标题（从本地 fallback 数据中查找）
 function resolveMovieTitle(movieId: string): string {
   const m = getMovieById(movieId)
@@ -309,8 +413,8 @@ function resolveMovieGenres(movieId: string): string[] {
   return m ? m.genres : []
 }
 
-export function getAdminStats() {
-  const allUsers = getAllRegisteredUsers()
+export function getAdminStats(existingUsers?: User[]) {
+  const allUsers = existingUsers || getAllRegisteredUsers()
   const allReviews = getAllReviews()
   const allMarks = getAllGlobalMarks()
 

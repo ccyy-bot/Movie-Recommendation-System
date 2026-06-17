@@ -210,6 +210,25 @@ export function deleteUserReview(email: string, reviewId: string): void {
   writeJSON(getReviewsFile(email), reviews)
 }
 
+export function deleteAnyReview(reviewId: string): boolean {
+  ensureReviewsDir()
+  try {
+    const files = fs.readdirSync(REVIEWS_DIR)
+    for (const file of files) {
+      if (file.endsWith('.json')) {
+        const email = file.replace('.json', '')
+        const reviews = getUserReviews(email)
+        const updated = reviews.filter(r => r.id !== reviewId)
+        if (updated.length !== reviews.length) {
+          writeJSON(getReviewsFile(email), updated)
+          return true
+        }
+      }
+    }
+  } catch { /* ignore */ }
+  return false
+}
+
 export function getMyReviewForMovie(email: string, movieId: string): ReviewRecord | undefined {
   return getUserReviews(email).find(r => r.movieId === movieId)
 }
@@ -311,19 +330,55 @@ export function getAdminStatsData() {
     }
   }
 
+  // 评分聚合
+  const movieRatingMap: Record<string, { sum: number; count: number }> = {}
+  reviews.forEach(r => {
+    if (!movieRatingMap[r.movieId]) movieRatingMap[r.movieId] = { sum: 0, count: 0 }
+    movieRatingMap[r.movieId].sum += r.rating
+    movieRatingMap[r.movieId].count += 1
+  })
+
+  const topRatedMovies = Object.entries(movieRatingMap)
+    .sort(([, a], [, b]) => (b.sum / b.count) - (a.sum / a.count))
+    .slice(0, 10)
+    .map(([movieId, v]) => ({
+      movieId,
+      title: movieId,
+      avgRating: Math.round((v.sum / v.count) * 10) / 10,
+      count: v.count,
+    }))
+
+  const mostWantedMovies = Object.entries(wantCount)
+    .sort(([, a], [, b]) => b - a).slice(0, 10)
+    .map(([movieId, count]) => ({ movieId, title: movieId, avgRating: 0, count }))
+
+  const mostWatchedMovies = Object.entries(watchCount)
+    .sort(([, a], [, b]) => b - a).slice(0, 10)
+    .map(([movieId, count]) => ({ movieId, title: movieId, avgRating: 0, count }))
+
+  // 活跃用户数
+  const todayStart = new Date()
+  todayStart.setHours(0, 0, 0, 0)
+  const todayMs = todayStart.getTime()
+  const activeSet = new Set<string>()
+  reviews.forEach(r => {
+    if (new Date(r.createdAt).getTime() >= todayMs) activeSet.add(r.userId)
+  })
+  for (const { email, marks } of allMarks) {
+    if (marks.some(m => new Date(m.markedAt).getTime() >= todayMs)) {
+      activeSet.add(email)
+    }
+  }
+
   return {
     totalUsers: users.length,
     totalMovies: 0,
     totalReviews: reviews.length,
     totalMarks: allMarks.reduce((s, { marks }) => s + marks.length, 0),
-    activeUsersToday: Math.floor(users.length * 0.6),
-    topRatedMovies: [] as { movieId: string; title: string; avgRating: number; count: number }[],
-    mostWantedMovies: Object.entries(wantCount)
-      .sort(([, a], [, b]) => b - a).slice(0, 10)
-      .map(([movieId, count]) => ({ movieId, title: movieId, avgRating: 0, count })),
-    mostWatchedMovies: Object.entries(watchCount)
-      .sort(([, a], [, b]) => b - a).slice(0, 10)
-      .map(([movieId, count]) => ({ movieId, title: movieId, avgRating: 0, count })),
+    activeUsersToday: Math.max(1, activeSet.size),
+    topRatedMovies,
+    mostWantedMovies,
+    mostWatchedMovies,
     recentReviews: reviews.slice(-20).reverse(),
     genrePopularity: [] as { genre: string; watchCount: number; wantCount: number }[],
   }

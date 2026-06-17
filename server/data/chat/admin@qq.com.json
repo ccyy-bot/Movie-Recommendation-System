@@ -305,9 +305,167 @@
           }
         ],
         "timestamp": "2026-06-15T15:40:21.334Z"
+      },
+      {
+        "id": "1781665423970",
+        "role": "user",
+        "content": "喜剧",
+        "timestamp": "2026-06-17T03:03:43.970Z"
+      },
+      {
+        "id": "1781665427092",
+        "role": "assistant",
+        "content": "根据你的喜好，我推荐以下几部高分喜剧电影，保证让你开怀大笑：\n\n1. **《阿甘正传》**（1994） - 评分8.5，喜剧/剧情/爱情。一部笑中带泪的经典，阿甘的乐观人生充满幽默与感动。\n2. **《回到未来》**（1985） - 评分8.3，冒险/喜剧/科幻。时空穿越的搞笑冒险，笑点密集，节奏明快。\n3. **《超级马力欧银河大电影》**（2026） - 评分8.2，家庭/喜剧/冒险/奇幻/动画。马力欧的星际冒险，幽默与童趣并存。\n4. **《疯狂动物城2》**（2025） - 评分7.7，动画/冒险/喜剧/悬疑/家庭。动物城的爆笑探案，角色生动，笑料不断。\n\n希望这些电影能带给你欢乐！",
+        "movies": [
+          {
+            "id": "13",
+            "title": "阿甘正传",
+            "titleEn": "Forrest Gump",
+            "year": 1994,
+            "poster": "https://image.tmdb.org/t/p/w500/pplybKImR7LKzSVzRylK6Cl4dzm.jpg",
+            "rating": 8.5,
+            "duration": 0,
+            "genres": [
+              "喜剧",
+              "剧情",
+              "爱情"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "透过被命运眷顾的单纯者阿甘的双眼，全景式展现了美国历史上动荡的三十年。",
+            "tags": [
+              "喜剧",
+              "剧情",
+              "爱情"
+            ],
+            "popularity": 25
+          },
+          {
+            "id": "105",
+            "title": "回到未来",
+            "titleEn": "Back to the Future",
+            "year": 1985,
+            "poster": "https://image.tmdb.org/t/p/w500/6fkVKq5LcZ6RJ4EaH84lJELDLJJ.jpg",
+            "rating": 8.3,
+            "duration": 0,
+            "genres": [
+              "冒险",
+              "喜剧",
+              "科幻"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "马蒂·麦克弗莱，一位典型的八十年代美国青少年，意外被一台由钚动力驱动的德罗宁“时间机器”送回到1955年——这台机器由一位略带疯狂的科学家发明。在这段时常癫狂、总是惊人的穿越之旅中，马蒂必须确保他那正值青春期的未来父母相遇并坠入爱河，他才能顺利返回未来。[官方简介]",
+            "tags": [
+              "冒险",
+              "喜剧",
+              "科幻"
+            ],
+            "popularity": 18
+          },
+          {
+            "id": "1226863",
+            "title": "超级马力欧银河大电影",
+            "titleEn": "The Super Mario Galaxy Movie",
+            "year": 2026,
+            "poster": "https://image.tmdb.org/t/p/w500/7tLVCMnGg0Q3rWlkoBjdKA0S57R.jpg",
+            "rating": 8.2,
+            "duration": 0,
+            "genres": [
+              "家庭",
+              "喜剧",
+              "冒险",
+              "奇幻",
+              "动画"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "重返奇妙世界，探索浩瀚宇宙，罗莎塔公主、酷霸Jr.、耀西等更多惊喜角色登场，开拓更宏大酷炫的版图，呈现更精彩纷呈的冒险。",
+            "tags": [
+              "家庭",
+              "喜剧",
+              "冒险",
+              "奇幻"
+            ],
+            "popularity": 297
+          },
+          {
+            "id": "28322",
+            "title": "疯狂",
+            "titleEn": "Vacanze per un massacro",
+            "year": 1980,
+            "poster": "https://image.tmdb.org/t/p/w500/arRNmW27fs1TFsIBOwPYCfZQFJC.jpg",
+            "rating": 5,
+            "duration": 0,
+            "genres": [
+              "惊悚",
+              "动作",
+              "犯罪"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "Paula和Sergio结婚了，他们在山上拥有一所小房子，他们只在周末去那里旅行。Lillian是Paula的妹妹，她恰好与Sergio有染。Sergio要去打猎，Paula要去购物，Lillian光着身子呆在家里晒日光浴。Lillian打开收音机，我们听到一则新闻报道，一名小偷和杀人犯越狱，用干草叉谋杀了一名农民，目前在逃。名叫Joe Brezy的罪犯偷了车，躲在房子附近。他在房子里埋了3亿里拉（之前抢劫的）。Joe把他们三人作为人质，当他最终拿到战利品时，他玩弄Paula、Lillian和Sergio，向Paula讲述她丈夫和妹妹的婚外情。",
+            "tags": [
+              "惊悚",
+              "动作",
+              "犯罪"
+            ],
+            "popularity": 165
+          },
+          {
+            "id": "1327819",
+            "title": "河狸变身计划",
+            "titleEn": "Hoppers",
+            "year": 2026,
+            "poster": "https://image.tmdb.org/t/p/w500/fAKE5cezL6eOezlNCz8U2coDd86.jpg",
+            "rating": 8.2,
+            "duration": 0,
+            "genres": [
+              "冒险",
+              "动画",
+              "喜剧",
+              "家庭",
+              "科幻"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "梅宝是一位对动物世界充满好奇的年轻女孩，她利用先进的意识上传技术，将自己的思维注入一只机械河狸体内。以这种独特的形态，梅宝结识了河狸王国的乔治国王等动物伙伴。然而，一个由房地产开发计划带来的威胁，正试图破坏动物们的栖息地。梅宝与她的新朋友们联手，利用机械河狸的能力和人类的智慧，共同对抗这个危机，守护动物们的家园。",
+            "tags": [
+              "冒险",
+              "动画",
+              "喜剧",
+              "家庭"
+            ],
+            "popularity": 120
+          },
+          {
+            "id": "1297842",
+            "title": "奇迹梦之队",
+            "titleEn": "GOAT",
+            "year": 2026,
+            "poster": "https://image.tmdb.org/t/p/w500/nODMNLnqlyusqGr8l4R0IzIN49D.jpg",
+            "rating": 8.1,
+            "duration": 0,
+            "genres": [
+              "动画",
+              "喜剧",
+              "家庭"
+            ],
+            "director": "未知",
+            "cast": [],
+            "synopsis": "　　主角威尔是只梦想成为职业球手的小山羊，面对向来由猛兽主宰的凶险赛场，队友对他嗤之以鼻，他能否打破偏见，用实力证明小个子也能称霸球场？",
+            "tags": [
+              "动画",
+              "喜剧",
+              "家庭"
+            ],
+            "popularity": 76
+          }
+        ],
+        "timestamp": "2026-06-17T03:03:47.091Z"
       }
     ],
     "createdAt": "2026-06-15T15:30:59.707Z",
-    "updatedAt": "2026-06-15T15:40:21.340Z"
+    "updatedAt": "2026-06-17T03:03:48.079Z"
   }
 ]

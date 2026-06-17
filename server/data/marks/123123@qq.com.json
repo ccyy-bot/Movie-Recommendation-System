@@ -1,0 +1,32 @@
+[
+  {
+    "movieId": "591322",
+    "status": "want_to_watch",
+    "markedAt": "2026-06-17T01:07:38.250Z"
+  },
+  {
+    "movieId": "1007757",
+    "status": "want_to_watch",
+    "markedAt": "2026-06-17T01:07:58.669Z"
+  },
+  {
+    "movieId": "278",
+    "status": "watched",
+    "markedAt": "2026-06-17T01:08:02.537Z"
+  },
+  {
+    "movieId": "83533",
+    "status": "watched",
+    "markedAt": "2026-06-17T01:08:26.618Z"
+  },
+  {
+    "movieId": "1311031",
+    "status": "watched",
+    "markedAt": "2026-06-17T01:49:18.269Z"
+  },
+  {
+    "movieId": "1327819",
+    "status": "want_to_watch",
+    "markedAt": "2026-06-17T02:00:46.583Z"
+  }
+]

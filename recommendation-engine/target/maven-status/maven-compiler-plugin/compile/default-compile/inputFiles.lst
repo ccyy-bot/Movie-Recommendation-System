@@ -1,0 +1,6 @@
+D:\VSCode project\recommendation-engine\src\main\java\com\movie\rec\Application.java
+D:\VSCode project\recommendation-engine\src\main\java\com\movie\rec\service\HdfsDataService.java
+D:\VSCode project\recommendation-engine\src\main\java\com\movie\rec\mapreduce\UserSimilarityJob.java
+D:\VSCode project\recommendation-engine\src\main\java\com\movie\rec\controller\RecController.java
+D:\VSCode project\recommendation-engine\src\main\java\com\movie\rec\mapreduce\CollaborativeFilterJob.java
+D:\VSCode project\recommendation-engine\src\main\java\com\movie\rec\config\HadoopConfig.java

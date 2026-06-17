@@ -1,0 +1,47 @@
+启动方法：
+1.在D盘创建一个文件夹，例如：VSCode project
+
+2.将压缩包里面的所有文件放在VSCode project项目下（不要外面的movie...文件夹）
+
+3.启动终端
+快捷键win+r—>输入cmd —>回车
+(1)启动后端
+cd /d "D:\VSCode project"
+cd server
+npm run dev
+(2)启动前端
+上面的终端不要关，再打开一个新的终端输入
+cd /d "D:\VSCode project"
+npm run dev
+
+4.打开任意浏览器，输入以下网址
+(1)前端端口
+文件在本地：http://localhost:5173
+同一局域网下其他用户访问：http://你的电脑的ip地址:5173
+(2)后端端口
+同上，端口号为3001
+测试后端是否启动，网址输入：http://localhost:3001/api/health
+显示{"status":"ok","timestamp":"..."}即代表已经成功启动
+
+5,管理员登录（账号唯一直接登录无需注册）
+管理员账号：admin@qq.com
+密码：admin
+
+6.用户登录
+注册——登录
+
+7.github最新保存路径
+https://github.com/ccyy-bot/Movie-Recommendation-System.git
+
+8.注意事项
+(1)如果无法使用npm启动，需要自行给电脑下载node.js长期稳定版20版本及以上，默认路径安装
+
+(2)检查node.js是否安装成功
+启动命令行输入
+node -v
+输出版本号即安装成功
+
+(3)本机ip查询
+快捷键win+r—>输入cmd —>回车
+输入：ipconfig
+从上往下第一个ipv4地址即本机ip

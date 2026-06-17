@@ -6,6 +6,8 @@ import {
   getUserReviews,
   addUserReview,
   deleteUserReview,
+  deleteAnyReview,
+  getUserByEmail,
   getMyReviewForMovie,
   getMovieReviews as getAllMovieReviews,
 } from '../store'
@@ -54,10 +56,23 @@ router.post('/reviews', (req: Request, res: Response): void => {
   res.json(review)
 })
 
-// 删除评论
+// 删除评论（管理员可删除所有用户的评论）
 router.delete('/reviews/:reviewId', (req: Request, res: Response): void => {
   const email = req.headers['x-user-email'] as string
   if (!email) { res.status(401).json({ error: '未登录' }); return }
+
+  // 先尝试删除当前用户的评论
+  const user = getUserByEmail(email)
+  if (user && user.role === 'admin') {
+    // 管理员：遍历所有用户查找并删除
+    if (deleteAnyReview(req.params.reviewId)) {
+      res.json({ success: true })
+    } else {
+      res.status(404).json({ error: '评论不存在' })
+    }
+    return
+  }
+
   deleteUserReview(email, req.params.reviewId)
   res.json({ success: true })
 })
